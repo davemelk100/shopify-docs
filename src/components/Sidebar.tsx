@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { lessonsByTopic } from "@/lessons";
+import { NavLink } from "./NavLink";
 
 function Group({
   title,
   topic,
 }: {
   title: string;
-  topic: "liquid" | "hydrogen";
+  topic: "liquid" | "hydrogen" | "ai";
 }) {
   const items = lessonsByTopic(topic);
   return (
@@ -17,15 +18,11 @@ function Group({
       <ul className="space-y-0.5">
         {items.map((l) => (
           <li key={l.slug}>
-            <Link
+            <NavLink
               href={`/lessons/${l.slug}`}
-              className="block rounded px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
-            >
-              <span className="mr-2 font-mono text-[11px] text-zinc-400">
-                {String(l.order).padStart(2, "0")}
-              </span>
-              {l.title.replace(/^(Liquid|Hydrogen):\s*/, "")}
-            </Link>
+              order={l.order}
+              label={l.title.replace(/^(Liquid|Hydrogen|AI(?: on Shopify)?):\s*/, "")}
+            />
           </li>
         ))}
       </ul>
@@ -47,6 +44,7 @@ export function Sidebar() {
       <nav>
         <Group title="Liquid" topic="liquid" />
         <Group title="Hydrogen" topic="hydrogen" />
+        <Group title="AI integration" topic="ai" />
       </nav>
       <div className="mt-10 border-t border-zinc-200 px-3 pt-4 text-[11px] leading-5 text-zinc-500 dark:border-zinc-800">
         Liquid playground: in-browser{" "}

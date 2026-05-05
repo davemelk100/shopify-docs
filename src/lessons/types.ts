@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type LessonTopic = "liquid" | "hydrogen";
+export type LessonTopic = "liquid" | "hydrogen" | "ai";
 
 export type LessonMeta = {
   slug: string;

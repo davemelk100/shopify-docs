@@ -41,7 +41,7 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
 
       <header className="mb-8 border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <h1 className="text-3xl font-semibold tracking-tight">
-          {lesson.title.replace(/^(Liquid|Hydrogen):\s*/, "")}
+          {lesson.title.replace(/^(Liquid|Hydrogen|AI(?: on Shopify)?):\s*/, "")}
         </h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           {lesson.summary}
@@ -61,7 +61,7 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
             >
               <div className="text-xs text-zinc-500">← Previous</div>
               <div className="mt-0.5 font-medium">
-                {prev.title.replace(/^(Liquid|Hydrogen):\s*/, "")}
+                {prev.title.replace(/^(Liquid|Hydrogen|AI(?: on Shopify)?):\s*/, "")}
               </div>
             </Link>
           ) : null}
@@ -74,7 +74,7 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
             >
               <div className="text-xs text-zinc-500">Next →</div>
               <div className="mt-0.5 font-medium">
-                {next.title.replace(/^(Liquid|Hydrogen):\s*/, "")}
+                {next.title.replace(/^(Liquid|Hydrogen|AI(?: on Shopify)?):\s*/, "")}
               </div>
             </Link>
           ) : null}
