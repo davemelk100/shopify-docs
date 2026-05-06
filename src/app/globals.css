@@ -66,6 +66,25 @@ pre {
   border-radius: 0;
   font-size: 0.875rem;
 }
+
+/* Shiki output normalization. Override the theme's pre background so it sits
+   consistently on our zinc-950 surface, and own the spacing/scroll behavior
+   ourselves rather than inheriting whatever the theme provides. */
+.shiki-host pre.shiki {
+  background-color: rgb(9 9 11) !important;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+.shiki-host pre.shiki code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  display: block;
+  min-width: max-content;
+}
 .prose a {
   color: rgb(2 132 199);
   text-decoration: underline;
